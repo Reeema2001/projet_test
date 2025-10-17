@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Usines List!{% endblock %}
+
+{% block body %}
+<style>
+  .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+  .example-wrapper hr { margin: 16px 0; }
+  .item { margin-bottom: .5rem; }
+</style>
+
+<div class="example-wrapper">
+  <h1>Usines List</h1>
+  <a href="{{ path('app_usine_create') }}">Créer une nouvelle usine</a>
+  <hr>
+
+  {% set total_materiel = 0 %}
+  {% for u in usines %}
+    <p class="item"><b>Nom :</b> {{ u.nom }}</p>
+    <div>
+      <p class="item"><b>Nb matériel :</b> {{ u.nbMateriel }}</p>
+      <p class="item"><b>Date de production :</b> {{ u.dateProduction ? u.dateProduction|date('Y-m-d') : '-' }}</p>
+      <p class="item"><b>Statut :</b> {{ u.statut ? 'Active' : 'Inactive' }}</p>
+
+      <a href="{{ path('app_usine_details', { id: u.id }) }}">Détails</a>
+      <a href="{{ path('app_usine_update',  { id: u.id }) }}">Modifier</a>
+      <a href="{{ path('app_usine_delete',  { id: u.id }) }}" onclick="return confirm('Supprimer ?');">Supprimer</a>
+    </div>
+    <hr>
+
+    {% set total_materiel = total_materiel + (u.nbMateriel ?? 0) %}
+  {% else %}
+    <p>Aucune usine.</p>
+  {% endfor %}
+
+  <div>
+    <p><b>Total d’usines :</b> {{ usines|length }}</p>
+    <p><b>Total matériel :</b> {{ total_materiel }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ title }} {% endblock %}
+
+{% block body %}
+<style>
+  .example-wrapper { margin:1em auto; max-width:800px; width:95%; font:18px/1.5 sans-serif; }
+  .example-wrapper code { background:#F5F5F5; padding:2px 6px; }
+</style>
+
+<div class="example-wrapper">
+  <h1>{{ title }}</h1>
+
+  {% if usine is not null %}
+    <p><b>ID :</b> {{ usine.id }}</p>
+    <p><b>Nom :</b> {{ usine.nom }}</p>
+    <p><b>Nombre de matériels :</b> {{ usine.nbMateriel }}</p>
+    <p><b>Date de production :</b> {{ usine.dateProduction ? usine.dateProduction|date('Y-m-d') : '-' }}</p>
+    <p><b>Statut :</b> {{ usine.statut ? 'Active' : 'Inactive' }}</p>
+    <hr>
+  {% else %}
+    <p>Usine introuvable.</p>
+  {% endif %}
+
+  <a href="{{ path('app_usine_list') }}">Retour à la liste</a>
+</div>
+{% endblock %}
